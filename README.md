@@ -88,8 +88,9 @@ Keep processor, memory, disk, network, graphics, power or temperature in the men
 
 ## Getting started
 
-1. Open **Komtr**.
-2. To let Cleanup empty the Trash and let Storage Map measure protected folders, turn on Komtr in **System Settings > Privacy & Security > Full Disk Access**.
-3. Pick what to show in the menu bar in **Settings**.
+1. Download **Komtr.dmg** from the [latest release](https://github.com/luongwnv/Komtr/releases/latest), open it and drag **Komtr** to **Applications**.
+2. The first time, right-click Komtr and choose **Open**, then confirm.
+3. To let Cleanup empty the Trash and let Storage Map measure protected folders, turn on Komtr in **System Settings > Privacy & Security > Full Disk Access**.
+4. Pick what to show in the menu bar in **Settings**.
 
 Komtr works on macOS Sonoma and later.
