@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "Kompter",
+    name: "Komtr",
     platforms: [.macOS(.v14)],
     targets: [
         .executableTarget(
-            name: "Kompter",
-            path: "Sources/Kompter",
+            name: "Komtr",
+            path: "Sources/Komtr",
             linkerSettings: [
                 .linkedFramework("IOKit"),
                 .linkedFramework("AppKit"),
