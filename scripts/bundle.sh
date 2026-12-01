@@ -3,11 +3,17 @@ set -e
 setopt null_glob
 cd "$(dirname "$0")/.."
 CONFIG=${1:-release}
-swift build -c $CONFIG
+if [ "$CONFIG" = "release" ]; then
+  swift build -c release --arch arm64 --arch x86_64
+  BIN=.build/apple/Products/Release/Komtr
+else
+  swift build -c $CONFIG
+  BIN=.build/$CONFIG/Komtr
+fi
 APP=build/Komtr.app
 rm -rf $APP
 mkdir -p $APP/Contents/MacOS $APP/Contents/Resources
-cp .build/$CONFIG/Komtr $APP/Contents/MacOS/Komtr
+cp $BIN $APP/Contents/MacOS/Komtr
 [ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns $APP/Contents/Resources/
 mkdir -p $APP/Contents/Resources/en.lproj
 for d in Resources/*.lproj; do cp -R "$d" $APP/Contents/Resources/; done
