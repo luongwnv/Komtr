@@ -40,6 +40,16 @@ func trf(_ key: String, _ args: Any...) -> String {
 }
 
 enum Sys {
+    static let snapshotDir: String? = {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "--snapshots"), i + 1 < args.count else { return nil }
+        return args[i + 1]
+    }()
+
+    static var computerName: String {
+        snapshotDir != nil ? "Mac mini" : (Host.current().localizedName ?? "This Mac")
+    }
+
     static let timebase: (numer: UInt64, denom: UInt64) = {
         var info = mach_timebase_info_data_t()
         mach_timebase_info(&info)

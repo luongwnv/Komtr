@@ -38,6 +38,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             self?.statusBar?.rebuild()
         }
 
+        if let dir = Sys.snapshotDir {
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            Snapshots.run(window: window, into: dir)
+            return
+        }
         if !launchedHidden {
             window.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps: true)

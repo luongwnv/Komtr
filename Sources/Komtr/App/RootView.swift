@@ -137,7 +137,7 @@ struct Sidebar: View {
                 LogoMark().frame(width: 26, height: 26)
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Komtr").font(.system(size: 15, weight: .semibold))
-                    Text(Host.current().localizedName ?? "This Mac").font(Fonts.monoSmall).foregroundStyle(T.inkFaint).lineLimit(1)
+                    Text(Sys.computerName).font(Fonts.monoSmall).foregroundStyle(T.inkFaint).lineLimit(1)
                 }
             }
             .padding(.horizontal, 18)

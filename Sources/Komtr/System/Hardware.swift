@@ -11,7 +11,7 @@ struct DisplayInfo: Identifiable, Hashable {
 }
 
 struct HardwareInfo {
-    var computerName = Host.current().localizedName ?? "This Mac"
+    var computerName = Sys.computerName
     var modelName = ""
     var modelIdentifier = Sys.sysctlString("hw.model") ?? ""
     var chip = Sys.sysctlString("machdep.cpu.brand_string") ?? ""

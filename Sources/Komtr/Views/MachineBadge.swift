@@ -22,7 +22,7 @@ struct MachineBadge: View {
                 .padding(.vertical, -4)
             Grid(alignment: .leading, horizontalSpacing: 28, verticalSpacing: 2) {
                 GridRow {
-                    Text(Host.current().localizedName ?? "This Mac").lineLimit(1)
+                    Text(Sys.computerName).lineLimit(1)
                     Text(hw?.modelName ?? "Mac")
                 }
                 .font(.system(size: 14, weight: .semibold))
