@@ -13,12 +13,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var window: ChromeWindow!
     private var statusBar: StatusBarController?
 
+    private var launchedAsLoginItem = false
+
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        if let event = NSAppleEventManager.shared().currentAppleEvent,
+           event.eventClass == AEEventClass(kCoreEventClass),
+           event.eventID == AEEventID(kAEOpenApplication),
+           event.paramDescriptor(forKeyword: AEKeyword(keyAEPropData))?.enumCodeValue == OSType(keyAELaunchedAsLogInItem) {
+            launchedAsLoginItem = true
+        }
+        if !launchedAsLoginItem, AppSettings.shared.openAtLogin, let session = Self.sessionStart(),
+           Date().timeIntervalSince(session) < 120 {
+            launchedAsLoginItem = true
+        }
+    }
+
+    private static func sessionStart() -> Date? {
+        let me = getuid()
+        for kp in ProcessSampler.allKinfo() where kp.kp_eproc.e_ucred.cr_uid == me {
+            var comm = kp.kp_proc.p_comm
+            let name = withUnsafeBytes(of: &comm) { String(cString: $0.bindMemory(to: CChar.self).baseAddress!) }
+            if name == "loginwindow" {
+                let t = kp.kp_proc.p_starttime
+                return Date(timeIntervalSince1970: TimeInterval(t.tv_sec) + TimeInterval(t.tv_usec) / 1e6)
+            }
+        }
+        return nil
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         let settings = AppSettings.shared
         settings.applyAppearance()
         Monitor.shared.start(interval: settings.interval)
 
-        let launchedHidden = ProcessInfo.processInfo.arguments.contains("--background")
+        let launchedHidden = launchedAsLoginItem || ProcessInfo.processInfo.arguments.contains("--background")
         NSApp.setActivationPolicy(.regular)
         buildMenu()
 

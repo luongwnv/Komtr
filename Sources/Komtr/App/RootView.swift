@@ -109,6 +109,7 @@ struct RootView: View {
         .id("\(settings.accentHex)-\(settings.primaryHex)-\(settings.language)")
         .environment(\.locale, L10n.locale)
         .tint(settings.accentColor)
+        .scrollBounceBehavior(.basedOnSize)
         .environment(\.colorful, settings.colorful)
         .animation(.snappy(duration: 0.25), value: settings.sidebarVisible)
         .animation(.snappy(duration: 0.25), value: toasts.current)
